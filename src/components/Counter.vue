@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 
 const props = defineProps({
@@ -13,13 +13,13 @@ const props = defineProps({
 })
 
 const now = ref(Date.now())
-let timerId = null
+let timerId: ReturnType<typeof setInterval> | undefined
 
 const targetMs = computed(() => new Date(props.targetDate).getTime())
 const remainingMs = computed(() => Math.max(0, targetMs.value - now.value))
 const isFinished = computed(() => remainingMs.value === 0)
 
-const pad = (n) => String(Math.floor(n)).padStart(2, '0')
+const pad = (n: number) => String(Math.floor(n)).padStart(2, '0')
 
 const units = computed(() => {
   const totalSec = Math.floor(remainingMs.value / 1000)
